@@ -45,4 +45,13 @@ jobs:
 
       - name: Run pytest
         run: |
-          python -m pytest -v
+          if python -m pytest -v; then
+            exit 0
+          else
+            status=$?
+            if [ "$status" -eq 5 ]; then
+              echo "::notice::No tests were collected; skipping pytest."
+              exit 0
+            fi
+            exit "$status"
+          fi
